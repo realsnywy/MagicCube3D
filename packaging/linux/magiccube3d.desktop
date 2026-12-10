@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=MagicCube3D
+Exec=AppRun
+Icon=magiccube3d
+Categories=Game;
+Terminal=false

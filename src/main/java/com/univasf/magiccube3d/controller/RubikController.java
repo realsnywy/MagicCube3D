@@ -3,6 +3,8 @@
 // Importações de modelos, utilitários e JavaFX
 package com.univasf.magiccube3d.controller;
 
+import java.util.List;
+
 import com.univasf.magiccube3d.model.Cube;
 import com.univasf.magiccube3d.model.FaceType;
 import com.univasf.magiccube3d.util.SoundPlayer;
@@ -33,6 +35,15 @@ import javafx.util.Duration;
 import javafx.animation.AnimationTimer;
 
 public class RubikController {
+
+    private static final List<String> MUSIC_FILES = List.of(
+            "cant_stop_coming.mod",
+            "drop.mod",
+            "guardian-dragon.mod",
+            "spacedebris.mod",
+            "stardust-memories.mod",
+            "tubular-vectors.mod",
+            "worldofd.mod");
 
     // Elementos da interface definidos no FXML
 
@@ -150,7 +161,7 @@ public class RubikController {
 
         // Botão para resetar a câmera
         if (resetCameraButton != null) {
-            resetCameraButton.setOnAction(_ -> {
+            resetCameraButton.setOnAction(event -> {
                 try {
                     resetCameraPosition();
                 } catch (Exception e) {
@@ -237,7 +248,7 @@ public class RubikController {
 
         if (controlsButton != null) {
             // Define a ação do botão "Controles" para abrir a janela com instruções de uso
-            controlsButton.setOnAction(_ -> showControlsWindow());
+            controlsButton.setOnAction(event -> showControlsWindow());
         }
         initTimer(); // Inicializa o cronômetro
     }
@@ -537,7 +548,7 @@ public class RubikController {
         };
 
         // Define ação no botão
-        startTimerButton.setOnAction(_ -> {
+        startTimerButton.setOnAction(event -> {
             if (timerRunning) {
                 stopTimer(false); // Para o cronômetro se já estiver rodando
             } else {
@@ -789,7 +800,7 @@ public class RubikController {
     // (para atalhos de teclado)
     private void setupButtonActions() {
         // Rotação UP(sentido horário)
-        rotateUButton.setOnAction(_ -> {
+        rotateUButton.setOnAction(event -> {
             cube.rotateFace("UP", true);
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -797,7 +808,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação UP(sentido anti-horário)
-        rotateUPrimeButton.setOnAction(_ -> {
+        rotateUPrimeButton.setOnAction(event -> {
             cube.rotateFace("UP", false);
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -805,7 +816,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação MEIO(horizontal)(sentido horário)
-        rotateEButton.setOnAction(_ -> {
+        rotateEButton.setOnAction(event -> {
             cube.rotateCenter("X", true);
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -813,7 +824,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação MEIO(horizontal)(sentido anti-horário)
-        rotateEPrimeButton.setOnAction(_ -> {
+        rotateEPrimeButton.setOnAction(event -> {
             cube.rotateCenter("X", false); // left/counterclockwise
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -821,7 +832,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação DOWN(sentido horário)
-        rotateDButton.setOnAction(_ -> {
+        rotateDButton.setOnAction(event -> {
             cube.rotateFace("DOWN", true); // was false, now true
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -829,7 +840,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação DOWN(sentido anti-horário)
-        rotateDPrimeButton.setOnAction(_ -> {
+        rotateDPrimeButton.setOnAction(event -> {
             cube.rotateFace("DOWN", false); // was true, now false
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -837,7 +848,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação LEFT(sentido horário)
-        rotateLButton.setOnAction(_ -> {
+        rotateLButton.setOnAction(event -> {
             cube.rotateFace("LEFT", false);
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -845,7 +856,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação LEFT(sentido anti-horário)
-        rotateLPrimeButton.setOnAction(_ -> {
+        rotateLPrimeButton.setOnAction(event -> {
             cube.rotateFace("LEFT", true);
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -853,7 +864,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação MEIO(vertical)(sentido horário)
-        rotateMButton.setOnAction(_ -> {
+        rotateMButton.setOnAction(event -> {
             cube.rotateCenter("M", true); // right/clockwise
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -861,7 +872,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação MEIO(vertical)(sentido anti-horário)
-        rotateMPrimeButton.setOnAction(_ -> {
+        rotateMPrimeButton.setOnAction(event -> {
             cube.rotateCenter("M", false); // left/counterclockwise
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -869,7 +880,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação RIGHT(sentido horário)
-        rotateRButton.setOnAction(_ -> {
+        rotateRButton.setOnAction(event -> {
             cube.rotateFace("RIGHT", false);
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -877,7 +888,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação RIGHT(sentido anti-horário)
-        rotateRPrimeButton.setOnAction(_ -> {
+        rotateRPrimeButton.setOnAction(event -> {
             cube.rotateFace("RIGHT", true);
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -885,7 +896,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação FRONT(sentido horário)
-        rotateFButton.setOnAction(_ -> {
+        rotateFButton.setOnAction(event -> {
             cube.rotateFace("FRONT", true);
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -893,7 +904,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação FRONT(sentido anti-horário)
-        rotateFPrimeButton.setOnAction(_ -> {
+        rotateFPrimeButton.setOnAction(event -> {
             cube.rotateFace("FRONT", false);
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -901,7 +912,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação MEIO(horizontal a UP)(sentido horário)
-        rotateSButton.setOnAction(_ -> {
+        rotateSButton.setOnAction(event -> {
             cube.rotateCenter("S", true);
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -909,7 +920,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação MEIO(horizontal a UP)(sentido anti-horário)
-        rotateSPrimeButton.setOnAction(_ -> {
+        rotateSPrimeButton.setOnAction(event -> {
             cube.rotateCenter("S", false);
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -917,7 +928,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação BACK(sentido horário)
-        rotateBButton.setOnAction(_ -> {
+        rotateBButton.setOnAction(event -> {
             cube.rotateFace("BACK", true); // right/clockwise
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -925,7 +936,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Rotação BACK(sentido anti-horário)
-        rotateBPrimeButton.setOnAction(_ -> {
+        rotateBPrimeButton.setOnAction(event -> {
             cube.rotateFace("BACK", false); // left/counterclockwise
             SoundPlayer.playSound("move.wav");
             updateCube3D();
@@ -933,7 +944,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Embaralhar o cubo com movimentos aleatórios
-        shuffleButton.setOnAction(_ -> {
+        shuffleButton.setOnAction(event -> {
             // Define as faces possíveis do cubo para rotação
             String[] faces = { "FRONT", "BACK", "UP", "DOWN", "LEFT", "RIGHT" };
             java.util.Random rand = new java.util.Random();
@@ -952,7 +963,7 @@ public class RubikController {
             updateCube3D();
             cubePane.requestFocus();
         });
-        resetButton.setOnAction(_ -> {
+        resetButton.setOnAction(event -> {
             // Reseta o cubo para o estado inicial
             cube = new Cube();
             SoundPlayer.playSound("reset.wav");
@@ -960,7 +971,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Abre o link do tutorial quando o botão for clicado
-        tutorialButton.setOnAction(_ -> {
+        tutorialButton.setOnAction(event -> {
             try {
                 // Usa a API Desktop do Java para abrir o navegador padrão e acessar o link do
                 // tutorial (YouTube)
@@ -974,7 +985,7 @@ public class RubikController {
             cubePane.requestFocus();
         });
         // Define a ação para o botão de música (play/pause)
-        musicButton.setOnAction(_ -> {
+        musicButton.setOnAction(event -> {
             if (!isMusicPlaying) {
                 // Se a música não está tocando, seleciona um arquivo aleatório
                 String modFile = getRandomModFile();
@@ -996,19 +1007,16 @@ public class RubikController {
 
     // Método utilitário para pegar um arquivo .mod aleatório da pasta music
     private String getRandomModFile() {
-        try {
-            String musicPath = "/com/univasf/magiccube3d/music";
-            java.net.URL url = getClass().getResource(musicPath);
-            java.io.File musicDir = new java.io.File(url.toURI());
-            String[] modFiles = musicDir.list((_, name) -> name.toLowerCase().endsWith(".mod"));
-            if (modFiles != null && modFiles.length > 0) {
-                int idx = new java.util.Random().nextInt(modFiles.length);
-                return modFiles[idx];
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+        String musicPath = "/com/univasf/magiccube3d/music/";
+        List<String> availableFiles = MUSIC_FILES.stream()
+                .filter(name -> getClass().getResource(musicPath + name) != null)
+                .toList();
+        if (availableFiles.isEmpty()) {
+            System.err.println("Nenhum arquivo .mod encontrado em " + musicPath);
+            return null;
         }
-        return null;
+        int idx = new java.util.Random().nextInt(availableFiles.size());
+        return availableFiles.get(idx);
     }
 
     private void showError(String message, Exception e) {

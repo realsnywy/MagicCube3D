@@ -22,7 +22,7 @@
 
 ## 🛠️ Tecnologias
 
-* **Java 24**
+* **Java 21**
 * **JavaFX (com JavaFX 3D)**
 * **Scene Builder**
 * **Git/GitHub**
@@ -93,6 +93,39 @@ projeto-ccmp0151/
    ```
 
 4. Você também pode executar a classe principal `com.univasf.magiccube3d.MainApp` diretamente pela sua IDE.
+
+### Instalador para Windows
+
+O instalador `.exe` pode ser gerado em Windows 64-bit ou por meio de um ambiente compatível, como Wine. Instale um JDK 21 x64 (com `jpackage`) e NSIS 3.11 ou mais recente; configure `JAVA_HOME` para o JDK e adicione `makensis.exe` ao `PATH` ou instale o NSIS em `%ProgramFiles(x86)%\NSIS`. Em Wine, o prefixo precisa conter o JDK e NSIS; o script usa `mvn.cmd` se estiver no `PATH`, ou tenta o Maven Wrapper do projeto. O instalador inclui o runtime Java; os usuários não precisam instalar Java.
+
+No PowerShell, na raiz do projeto:
+
+```bat
+.\package-windows.cmd
+```
+
+O instalador será criado em `build\installer\MagicCube3D-setup.exe`. Esse arquivo pode ser enviado como ativo (asset) de uma release do GitHub. Para instalá-lo, execute-o no Windows e siga as etapas do assistente; o instalador cria atalhos no menu Iniciar e na área de trabalho. O runtime Java 21 é instalado junto com o aplicativo.
+
+### AppImage para Linux
+
+Para criar uma versão Linux x86_64, instale um JDK 21 (com `jpackage`) e o `appimagetool` do AppImageKit, configure `JAVA_HOME` e execute na raiz do projeto:
+
+```bash
+./package-linux.sh
+```
+
+O arquivo `build/installer/MagicCube3D-x86_64.AppImage` inclui um runtime Java 21 e o ícone do aplicativo. Ele pode ser executado diretamente no Linux (algumas distribuições também precisam do suporte a FUSE):
+
+```bash
+chmod +x build/installer/MagicCube3D-x86_64.AppImage
+./build/installer/MagicCube3D-x86_64.AppImage
+```
+
+Se o sistema não tiver suporte a FUSE, use o modo de extração:
+
+```bash
+APPIMAGE_EXTRACT_AND_RUN=1 ./build/installer/MagicCube3D-x86_64.AppImage
+```
 
 ## ⌨️ Atalhos de Teclado
 
