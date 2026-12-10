@@ -7,6 +7,7 @@ Unicode true
 !ifndef OUTPUT_FILE
 !define OUTPUT_FILE "build\installer\MagicCube3D-setup.exe"
 !endif
+!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\MagicCube3D"
 
 Name "MagicCube3D"
 OutFile "${OUTPUT_FILE}"
@@ -24,6 +25,7 @@ SetCompressor /SOLID lzma
 
 Section "MagicCube3D"
     SetShellVarContext all
+    SetRegView 64
     SetOutPath "$INSTDIR"
     File /r "${APP_IMAGE_DIR}\*"
     CreateDirectory "$SMPROGRAMS\MagicCube3D"
@@ -31,10 +33,18 @@ Section "MagicCube3D"
     CreateShortcut "$DESKTOP\MagicCube3D.lnk" "$INSTDIR\MagicCube3D.exe"
     WriteUninstaller "$INSTDIR\Uninstall.exe"
     CreateShortcut "$SMPROGRAMS\MagicCube3D\Uninstall.lnk" "$INSTDIR\Uninstall.exe"
+    WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayName" "MagicCube3D"
+    WriteRegStr HKLM "${UNINSTALL_KEY}" "UninstallString" "$\"$INSTDIR\Uninstall.exe$\""
+    WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\MagicCube3D.exe"
+    WriteRegStr HKLM "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
+    WriteRegDWORD HKLM "${UNINSTALL_KEY}" "NoModify" 1
+    WriteRegDWORD HKLM "${UNINSTALL_KEY}" "NoRepair" 1
 SectionEnd
 
 Section "Uninstall"
     SetShellVarContext all
+    SetRegView 64
+    DeleteRegKey HKLM "${UNINSTALL_KEY}"
     Delete "$SMPROGRAMS\MagicCube3D\MagicCube3D.lnk"
     Delete "$SMPROGRAMS\MagicCube3D\Uninstall.lnk"
     RMDir "$SMPROGRAMS\MagicCube3D"
