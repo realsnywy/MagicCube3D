@@ -109,13 +109,9 @@ public class Cube {
         Face faceToRotate = faces.get(faceType);
 
         if (clockwise) {
-            // Rotaciona a face no sentido horário
-            for (int i = 0; i < 3; i++) {
-                faceToRotate.rotateClockwise();
-            }
-        } else {
-            // Rotaciona a face no sentido antihorário
             faceToRotate.rotateClockwise();
+        } else {
+            faceToRotate.rotateCounterClockwise();
         }
 
         // Realiza a rotação das arestas adjacentes da face

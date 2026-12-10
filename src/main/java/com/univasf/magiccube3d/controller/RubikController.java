@@ -167,6 +167,7 @@ public class RubikController {
                 } catch (Exception e) {
                     showError("Erro ao resetar a câmera", e);
                 }
+                cubePane.requestFocus();
             });
         }
 
@@ -557,6 +558,7 @@ public class RubikController {
                 // Altera o ícone do botão para indicar "parar"
                 setButtonIcon(startTimerButton, "/com/univasf/magiccube3d/icons/stop_timer.png");
             }
+            cubePane.requestFocus();
         });
     }
 
